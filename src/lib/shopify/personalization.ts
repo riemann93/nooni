@@ -31,6 +31,8 @@ export interface ColorOption {
   label: string;
   /** Swatch hex. */
   hex: string;
+  /** Temporarily out of stock: shown, but marked "udsolgt" and not selectable. */
+  soldOut?: boolean;
   /**
    * Optional closeup photo of the filament spool. When present the
    * swatch renders this image instead of a flat hex circle. Populated
@@ -304,6 +306,23 @@ export function withColorOptions(
   }
 
   return { fields: schema.fields.map(mapField) };
+}
+
+/**
+ * Marks the colours named in `soldOutLabels` (case-insensitive match on
+ * the Danish label or the internal value) as sold out.
+ */
+export function markSoldOutColors(
+  colors: readonly ColorOption[],
+  soldOutLabels: readonly string[] | undefined,
+): ColorOption[] {
+  if (!soldOutLabels || soldOutLabels.length === 0) return [...colors];
+  const wanted = new Set(soldOutLabels.map((l) => l.trim().toLowerCase()));
+  return colors.map((c) =>
+    wanted.has(c.label.trim().toLowerCase()) || wanted.has(c.value.toLowerCase())
+      ? { ...c, soldOut: true }
+      : c,
+  );
 }
 
 /* ── Validation + serialization ───────────────────────────────────── */
