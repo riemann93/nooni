@@ -24,6 +24,7 @@ import ProductPageClient from "@/components/personalization/ProductPageClient";
 import {
   getSchemaForHandle,
   withColorOptions,
+  markSoldOutColors,
 } from "@/lib/shopify/personalization";
 import {
   getGalleryItems,
@@ -100,7 +101,9 @@ export default async function ProductPage({ params }: PageProps) {
   // colour fields. Empty `colors` leaves the schema on the hardcoded
   // NOONI_COLORS fallback.
   const baseSchema = getSchemaForHandle(handle);
-  const schema = baseSchema ? withColorOptions(baseSchema, colors) : null;
+  const schema = baseSchema
+    ? withColorOptions(baseSchema, markSoldOutColors(colors, meta.soldOutColors))
+    : null;
 
   const addOnVariants = addOnProduct?.variants.nodes ?? null;
   const addOnMinPrice = addOnProduct?.priceRange.minVariantPrice ?? null;
