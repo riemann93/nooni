@@ -151,20 +151,26 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
       <div className="mt-3 flex flex-wrap gap-3 p-1" role="radiogroup" id={field.key}>
         {options.map((opt) => {
           const selected = value === opt.value;
+          const soldOut = opt.soldOut === true;
           return (
             <button
               key={opt.value}
               type="button"
               role="radio"
               aria-checked={selected}
-              aria-label={opt.label}
-              onClick={() => onChange(opt.value)}
+              aria-disabled={soldOut}
+              aria-label={soldOut ? `${opt.label} (udsolgt)` : opt.label}
+              onClick={() => {
+                if (!soldOut) onChange(opt.value);
+              }}
               onMouseEnter={(e) => showAtCursor(opt, e)}
               onMouseMove={(e) => showAtCursor(opt, e)}
               onMouseLeave={() => setTooltip(null)}
               onFocus={(e) => showAtButton(opt, e.currentTarget)}
               onBlur={() => setTooltip(null)}
-              className={`relative h-6 w-6 overflow-hidden rounded-lg transition-transform hover:scale-105 ${
+              className={`relative h-6 w-6 overflow-hidden rounded-lg transition-transform ${
+                soldOut ? "cursor-not-allowed opacity-40" : "hover:scale-105"
+              } ${
                 selected
                   ? "ring-2 ring-nooni-headline ring-offset-2 ring-offset-nooni-bg"
                   : "ring-1 ring-nooni-line-soft"
@@ -180,6 +186,12 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
                   className="object-cover"
                 />
               )}
+              {soldOut && (
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute left-1/2 top-1/2 h-[2px] w-[140%] -translate-x-1/2 -translate-y-1/2 rotate-45 bg-nooni-ink-soft"
+                />
+              )}
             </button>
           );
         })}
@@ -187,6 +199,15 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
       {value && (
         <p className="mt-2 text-xs text-nooni-ink-soft">
           {options.find((o) => o.value === value)?.label}
+        </p>
+      )}
+      {options.some((o) => o.soldOut) && (
+        <p className="mt-2 text-xs text-nooni-ink-soft">
+          Udsolgt lige nu:{" "}
+          {options
+            .filter((o) => o.soldOut)
+            .map((o) => o.label)
+            .join(", ")}
         </p>
       )}
 
@@ -243,7 +264,7 @@ function ColorTooltip({ option, x, y }: ColorTooltipProps) {
         )}
       </div>
       <span className="mt-1.5 rounded-md bg-white px-2 py-0.5 text-xs text-nooni-ink shadow-[0_4px_10px_-4px_rgba(61,50,40,0.2)] ring-1 ring-nooni-line-soft">
-        {option.label}
+        {option.soldOut ? `${option.label} (udsolgt)` : option.label}
       </span>
     </div>
   );
