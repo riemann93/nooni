@@ -238,7 +238,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
             }}
           />          <div
             ref={columnRef}
-            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:!w-[50%] md:pr-8 lg:!pr-10" : ""}`}>
+            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:!w-[50%] md:pr-14 lg:!pr-[70px]" : ""}`}>
             {/* Sized to the panel on show; the height change animates, and
                 the frame (and photo) follow it smoothly. */}
             <div
