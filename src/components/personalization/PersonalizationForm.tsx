@@ -152,7 +152,12 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
       <FieldLabel htmlFor={field.key} required={field.required}>
         {field.label}
       </FieldLabel>
-      <div className="mt-3 flex flex-wrap gap-3 p-1" role="radiogroup" id={field.key}>
+      <div
+        className="mt-3 flex flex-wrap gap-3 p-1"
+        role="radiogroup"
+        id={field.key}
+        style={{ "--swatch-count": Math.max(options.length, 8) } as React.CSSProperties}
+      >
         {options.map((opt) => {
           const selected = value === opt.value;
           const soldOut = opt.soldOut === true;

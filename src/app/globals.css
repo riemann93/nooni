@@ -182,3 +182,17 @@ span.italic.text-nooni-headline {
     font-size: 1rem;
   }
 }
+@media (min-width: 768px) {
+  /* One row of swatches across the full width, so they end where the
+     heading and the name field end on every screen size. */
+  .pf-compact [role="radiogroup"] {
+    display: grid;
+    grid-template-columns: repeat(var(--swatch-count, 12), minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .pf-compact [role="radiogroup"] > button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+}
