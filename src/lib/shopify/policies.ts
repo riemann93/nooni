@@ -20,20 +20,12 @@ interface ShopPolicy {
   body: string;
 }
 
-/**
- * The policies were written with an old Gmail address. nooni.dk only
- * ever shows hej@nooni.dk, so swap it here until the text in Shopify
- * is updated (checkout still shows the old address until then).
- */
-const OLD_EMAIL = /hej\.nooni\s*@gmail\.com/gi;
-
 function cleanBody(html: string): string {
   return html
     .replace(/<!---->/g, "")
     .replace(/<span>\s*<\/span>/g, "")
     .replace(/<sup[^>]*>\s*<\/sup>/g, "")
-    .replace(/\s+id="[^"]*"/g, "")
-    .replace(OLD_EMAIL, "hej@nooni.dk");
+    .replace(/\s+id="[^"]*"/g, "");
 }
 
 export async function getPolicy(kind: PolicyKind): Promise<ShopPolicy | null> {
