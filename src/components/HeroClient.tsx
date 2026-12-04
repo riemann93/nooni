@@ -142,7 +142,14 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
     requestAnimationFrame(() => ctaRef.current?.focus());
   }, []);
 
-  const panelHeight = open ? designerHeight : introHeight;
+  // Desktop: one fixed height for both states, so the hero keeps its size
+  // when you switch between the intro and the designer.
+  const panelHeight =
+    isDesktop && introHeight && designerHeight
+      ? Math.max(introHeight, designerHeight)
+      : open
+        ? designerHeight
+        : introHeight;
 
   // Desktop: the photo stage is as tall as the hero ever gets and the
   // frame just reveals more or less of it. The photo then never re-fits
@@ -151,8 +158,9 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
   let restFocus = MOBILE_REST;
   let zoomFocus = MOBILE_ZOOM;
   if (isDesktop && column && introHeight && designerHeight) {
-    const restFrame = Math.max(column.minHeight, introHeight + column.padding);
-    const openFrame = Math.max(column.minHeight, designerHeight + column.padding);
+    const frame = Math.max(column.minHeight, Math.max(introHeight, designerHeight) + column.padding);
+    const restFrame = frame;
+    const openFrame = frame;
     stageHeight = Math.max(restFrame, openFrame);
     restFocus = { x: DESKTOP_REST_X, y: restFrame / 2 / stageHeight };
     zoomFocus = { x: DESKTOP_ZOOM_X, y: openFrame / 2 / stageHeight, tagHeight: (openFrame / stageHeight) * DESKTOP_TAG_HEIGHT, tagWidth: DESKTOP_TAG_WIDTH };
@@ -238,7 +246,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
             }}
           />          <div
             ref={columnRef}
-            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:!w-[50%] md:pr-14 lg:!pr-[70px]" : ""}`}>
+            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:py-10 md:pl-10 md:pr-14 lg:pl-14 lg:pr-[70px]`}>
             {/* Sized to the panel on show; the height change animates, and
                 the frame (and photo) follow it smoothly. */}
             <div
@@ -252,7 +260,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
               <div
                 ref={introRef}
                 inert={open}
-                className={`transition-opacity duration-500 ${
+                className={`transition-opacity duration-500 lg:pr-[calc(8%-4px)] md:absolute md:inset-x-0 md:top-1/2 md:-translate-y-1/2 ${
                   open ? "invisible opacity-0" : "visible opacity-100"
                 }`}
               >
@@ -326,7 +334,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   ref={designerRef}
                   inert={!open}
                   style={{ containerType: "inline-size" }}
-                  className={`absolute inset-x-0 top-0 transition-opacity duration-700 ${
+                  className={`absolute inset-x-0 top-0 transition-opacity duration-700 md:top-1/2 md:-translate-y-1/2 ${
                     open ? "visible opacity-100 delay-200" : "invisible opacity-0"
                   }`}
                 >
