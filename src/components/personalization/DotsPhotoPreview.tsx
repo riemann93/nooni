@@ -4,9 +4,10 @@
  * DotsPhotoPreview — a real photo of a Dots med navn on a zipper, with
  * the customer's colours and name painted onto the tag live.
  *
- * The photo (public/images/dots-anne-jakke.jpg, 2100 × 2800) is
- * Camilla's own close-up of a strawberry-print jacket with a white Dots
- * ("Anne" in pink) hanging from the zipper, tilted. It
+ * The photo (public/images/dots-anne-jakke.jpg, 2000 × 1333) is
+ * Camilla's own wide shot of a strawberry-print jacket, the zipper
+ * running across and a white Dots ("Anne" in pink) hanging from it,
+ * tilted. It
  * fills whatever box it is given, like object-fit: cover, anchored on
  * the tag so the tag stays in view at any width. An SVG laid exactly
  * over the photo repaints the tag in the chosen main colour, writes the
@@ -35,21 +36,21 @@ import { resolveColor } from "@/components/personalization/ProductPreview";
 export const DOTS_PHOTO = {
   src: "/images/dots-anne-jakke.jpg",
   alt: "Dots med navn i hvid og lyserød på lynlåsen af en børnejakke",
-  width: 2100,
-  height: 2800,
+  width: 2000,
+  height: 1333,
 } as const;
 
 /** The tag on the photo, in photo pixels. `angle` is in degrees,
  *  clockwise: the name runs from the top ("A") down to the bottom. */
-const TAG_CX = 841;
-const TAG_CY = 1726;
+const TAG_CX = 788;
+const TAG_CY = 1000;
 const TAG = {
-  x: TAG_CX - 231,
-  y: TAG_CY - 75,
-  width: 462,
-  height: 150,
-  radius: 75,
-  angle: 102.6,
+  x: TAG_CX - 140,
+  y: TAG_CY - 56,
+  width: 280,
+  height: 112,
+  radius: 56,
+  angle: 102.9,
 } as const;
 /** How tall the turned tag stands on the photo (its on-screen extent). */
 const TAG_SPAN_Y =
@@ -157,7 +158,7 @@ export default function DotsPhotoPreview({
   if (box && box.width > 0 && box.height > 0) {
     // Cover the box, and enlarge a little more if needed so the tag can
     // actually reach restFocus (the portrait photo is narrow on a wide
-    // desktop hero). Capped, so the photo never turns into a blur.
+    // desktop hero). Capped, so the wide view stays wide.
     const cover = Math.max(box.width / DOTS_PHOTO.width, box.height / DOTS_PHOTO.height);
     const reach = Math.max(
       (restFocus.x * box.width) / TAG_CX,
@@ -165,7 +166,7 @@ export default function DotsPhotoPreview({
       (restFocus.y * box.height) / TAG_CY,
       ((1 - restFocus.y) * box.height) / (DOTS_PHOTO.height - TAG_CY),
     );
-    const scale = Math.min(Math.max(cover, reach), cover * 2.2);
+    const scale = Math.min(Math.max(cover, reach), cover * 1.3);
     const w = DOTS_PHOTO.width * scale;
     const h = DOTS_PHOTO.height * scale;
     const left = clamp(restFocus.x * box.width - TAG_CX * scale, box.width - w, 0);
