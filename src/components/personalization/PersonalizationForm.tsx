@@ -168,7 +168,7 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
               onMouseLeave={() => setTooltip(null)}
               onFocus={(e) => showAtButton(opt, e.currentTarget)}
               onBlur={() => setTooltip(null)}
-              className={`relative h-6 w-6 overflow-hidden rounded-lg transition-transform ${
+              className={`relative h-11 w-11 overflow-hidden rounded-xl transition-transform md:h-8 md:w-8 md:rounded-lg ${
                 soldOut ? "cursor-not-allowed opacity-40" : "hover:scale-105"
               } ${
                 selected

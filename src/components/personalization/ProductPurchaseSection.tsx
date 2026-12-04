@@ -17,7 +17,7 @@
 
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/contexts/CartContext";
 import PersonalizationForm from "@/components/personalization/PersonalizationForm";
 import {
@@ -65,6 +65,8 @@ interface ProductPurchaseSectionProps {
   onValuesChange?: (values: Record<string, string>) => void;
   addOnVariants?: { id: string; title: string; price: Money }[];
   addOnMinPrice?: Money;
+  /** Text on the left of the mobile buy bar. Defaults to the price. */
+  stickyLabel?: string;
 }
 
 export default function ProductPurchaseSection({
@@ -74,6 +76,7 @@ export default function ProductPurchaseSection({
   onValuesChange,
   addOnVariants,
   addOnMinPrice,
+  stickyLabel,
 }: ProductPurchaseSectionProps) {
   const { addLines, loading } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -135,8 +138,56 @@ export default function ProductPurchaseSection({
 
   const palette = paletteFromSchema(schema);
 
+  async function addToCart() {
+    try {
+      const lines = [
+        { variantId: selectedVariant?.id ?? "", quantity: 1, attributes },
+        ...(addOnSelected && addOnVariant
+          ? [{ variantId: addOnVariant.id, quantity: 1 }]
+          : []),
+      ];
+      await addLines(lines);
+      setJustAdded(true);
+      window.setTimeout(() => setJustAdded(false), 1600);
+    } catch (err) {
+      console.error("Add to cart failed:", err);
+    }
+  }
+
+  // Mobile buy bar: while the real "Læg i kurv" button is still below
+  // the screen, a bar fixed to the bottom keeps the price and the
+  // button in reach. It hides once the real button scrolls into view
+  // (or has been scrolled past), so there is never two of them.
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLDivElement>(null);
+  const [showBar, setShowBar] = useState(false);
+  // With several variants (e.g. Juleby parts) the bar asks the visitor
+  // to pick one first, so nobody buys the pre-selected one by accident.
+  const [variantTouched, setVariantTouched] = useState(false);
+  const mustPickVariant = variants.length > 1 && !variantTouched;
+  useEffect(() => {
+    const el = buttonRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowBar(!entry.isIntersecting && entry.boundingClientRect.top > 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const hasNameField = Boolean(schema?.fields.some((f) => f.type === "text"));
+  const barPrice = totalPrice ?? selectedVariant?.price;
+  const barLabel =
+    stickyLabel && !(variants.length > 1)
+      ? stickyLabel
+      : mustPickVariant
+        ? `Fra ${formatPrice(variants.reduce((m, v) => (parseFloat(v.price.amount) < parseFloat(m.price.amount) ? v : m)).price)}`
+        : barPrice
+        ? formatPrice(barPrice)
+        : "";
+
   return (
-    <>
+    <div ref={sectionRef} className="scroll-mt-24">
       {variants.length > 1 && !showVariantTiles && (
         <div className="mt-5 border-t border-nooni-line-soft pt-5">
           <p className="mb-2 text-sm font-medium uppercase tracking-[0.18em] text-nooni-ink">
@@ -146,7 +197,10 @@ export default function ProductPurchaseSection({
             {variants.map((v) => (
               <button
                 key={v.id}
-                onClick={() => setSelectedVariantId(v.id)}
+                onClick={() => {
+                  setSelectedVariantId(v.id);
+                  setVariantTouched(true);
+                }}
                 disabled={!v.availableForSale}
                 className={[
                   "rounded-full border px-5 py-2 text-sm transition-colors",
@@ -181,7 +235,10 @@ export default function ProductPurchaseSection({
                 <button
                   key={v.id}
                   type="button"
-                  onClick={() => setSelectedVariantId(v.id)}
+                  onClick={() => {
+                  setSelectedVariantId(v.id);
+                  setVariantTouched(true);
+                }}
                   disabled={!v.availableForSale}
                   aria-pressed={selected}
                   className={[
@@ -275,27 +332,13 @@ export default function ProductPurchaseSection({
         </div>
       )}
 
-      <div className="mt-5">
+      <div className="mt-5" ref={buttonRef}>
         {availableForSale ? (
           <button
             type="button"
             disabled={loading || !isValid}
-            onClick={async () => {
-              try {
-                const lines = [
-                  { variantId: selectedVariant?.id ?? "", quantity: 1, attributes },
-                  ...(addOnSelected && addOnVariant
-                    ? [{ variantId: addOnVariant.id, quantity: 1 }]
-                    : []),
-                ];
-                await addLines(lines);
-                setJustAdded(true);
-                window.setTimeout(() => setJustAdded(false), 1600);
-              } catch (err) {
-                console.error("Add to cart failed:", err);
-              }
-            }}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-nooni-headline px-8 py-3 text-sm text-white transition-colors hover:bg-[#9d6f6f] disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={addToCart}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-nooni-headline px-8 py-4 text-base text-white transition-colors hover:bg-[#9d6f6f] disabled:opacity-50 disabled:cursor-not-allowed sm:w-auto sm:py-3 sm:text-sm"
           >
             {loading ? "Tilføjer…" : justAdded ? "Tilføjet ✓" : totalPrice
                     ? `Læg i kurv – ${formatPrice(totalPrice)}`
@@ -314,6 +357,29 @@ export default function ProductPurchaseSection({
           </p>
         )}
       </div>
-    </>
+
+      {availableForSale && (
+        <div
+          aria-hidden={!showBar}
+          className={`fixed inset-x-0 bottom-0 z-[5] flex items-center gap-3 border-t border-nooni-line bg-nooni-bg/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_14px_rgba(61,50,40,0.08)] backdrop-blur transition-transform duration-300 md:hidden ${
+            showBar ? "translate-y-0" : "pointer-events-none translate-y-full"
+          }`}
+        >
+          <p className="min-w-0 flex-none text-lg font-medium text-nooni-ink">{barLabel}</p>
+          <button
+            type="button"
+            tabIndex={showBar ? 0 : -1}
+            disabled={loading}
+            onClick={() => {
+              if (isValid && !mustPickVariant) addToCart();
+              else sectionRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="flex-1 rounded-full bg-nooni-headline px-5 py-3.5 text-base font-medium text-white disabled:opacity-60"
+          >
+            {loading ? "Tilføjer…" : justAdded ? "Tilføjet ✓" : mustPickVariant ? "Vælg ›" : isValid ? "Læg i kurv" : hasNameField ? "Skriv navn ›" : "Vælg farver ›"}
+          </button>
+        </div>
+      )}
+    </div>
   );
 }
