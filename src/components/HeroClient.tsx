@@ -281,11 +281,12 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   className="mt-5 max-w-[460px] font-editorial leading-relaxed text-nooni-ink-soft"
                   style={{ fontSize: "var(--nooni-text-body-lg)" }}
                 >
-                  Jeg designede Dots, fordi mine piger havde svært ved at få fat i
-                  lynlåsen, og fordi alle jakkerne i garderoben lignede hinanden.
-                  Et lille mærke med navnet gør lynlåsen længere, så små hænder
-                  kan lyne selv og finde deres egen jakke. Jeg printer dem hjemme
-                  hos mig, i lige de farver, du vælger.
+                  Jeg designede Dots for at hjælpe mine piger med selv at finde
+                  deres ting, også før de kunne læse et almindeligt navnemærke.
+                  Siden har jeg fundet mange andre gode grunde: De gør det lettere
+                  at få fat i og lyne små lynlåse på jakker og støvler, de kan
+                  markere lynlåsen på tasken, og de sidder fast på strikhuer og
+                  vanter, hvor klistermærker aldrig vil sidde.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
