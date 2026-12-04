@@ -273,17 +273,19 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   className="mt-5 font-editorial leading-[1.05] tracking-tight text-nooni-ink"
                   style={{ fontSize: "var(--nooni-text-heading-lg)" }}
                 >
-                  Små hjælpere, så dit barn{" "}
-                  <span className="italic text-nooni-headline">kan selv</span>
+                  Dots –{" "}
+                  <span className="italic text-nooni-headline">Navnemærker</span>
                 </h1>
 
                 <p
                   className="mt-5 max-w-[460px] font-editorial leading-relaxed text-nooni-ink-soft"
                   style={{ fontSize: "var(--nooni-text-body-lg)" }}
                 >
-                  Jeg er mor til to små piger og tidligere lærer. Jeg designer og
-                  3D-printer ting, der hjælper børn med at klare lidt mere selv.
-                  Alt bliver printet hjemme hos mig, i lige de farver, du vælger.
+                  Jeg designede Dots, fordi mine piger havde svært ved at få fat i
+                  lynlåsen, og fordi alle jakkerne i garderoben lignede hinanden.
+                  Et lille mærke med navnet gør lynlåsen længere, så små hænder
+                  kan lyne selv og finde deres egen jakke. Jeg printer dem hjemme
+                  hos mig, i lige de farver, du vælger.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
