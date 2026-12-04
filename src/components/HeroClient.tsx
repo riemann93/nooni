@@ -353,6 +353,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                       onValuesChange={setValues}
                       stickyBar={open}
                       stickyLabel={designer.priceLabel}
+                      compactForm
                     />
                   ) : (
                     <p className="mt-5 text-sm text-nooni-ink-soft">

@@ -31,11 +31,15 @@ import {
 interface PersonalizationFormProps {
   schema: PersonalizationSchema;
   onChange?: (values: Record<string, string>, isValid: boolean) => void;
+  /** Smaller swatches and inputs on desktop (the homepage designer).
+   *  Product pages keep the normal size. */
+  compact?: boolean;
 }
 
 export default function PersonalizationForm({
   schema,
   onChange,
+  compact = false,
 }: PersonalizationFormProps) {
   const [values, setValues] = useState<Record<string, string>>({});
 
@@ -58,7 +62,7 @@ export default function PersonalizationForm({
   }, [values, schema, onChange]);
 
   return (
-    <div className="space-y-6 md:space-y-5">
+    <div className={compact ? "pf-compact space-y-6 md:space-y-5" : "space-y-6"}>
       {schema.fields.map((field) => (
         <FieldRow
           key={field.key}
@@ -148,7 +152,7 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
       <FieldLabel htmlFor={field.key} required={field.required}>
         {field.label}
       </FieldLabel>
-      <div className="mt-3 flex flex-wrap gap-3 p-1 md:mt-2 md:gap-2" role="radiogroup" id={field.key}>
+      <div className="mt-3 flex flex-wrap gap-3 p-1" role="radiogroup" id={field.key}>
         {options.map((opt) => {
           const selected = value === opt.value;
           const soldOut = opt.soldOut === true;
@@ -168,7 +172,7 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
               onMouseLeave={() => setTooltip(null)}
               onFocus={(e) => showAtButton(opt, e.currentTarget)}
               onBlur={() => setTooltip(null)}
-              className={`relative h-11 w-11 overflow-hidden rounded-xl transition-transform md:h-5 md:w-5 md:rounded-md ${
+              className={`relative h-11 w-11 overflow-hidden rounded-xl transition-transform md:h-8 md:w-8 md:rounded-lg ${
                 soldOut ? "cursor-not-allowed opacity-40" : "hover:scale-105"
               } ${
                 selected
@@ -291,7 +295,7 @@ function TextField({ field, value, onChange }: TextFieldProps) {
         onChange={(e) => onChange(e.target.value)}
         maxLength={field.maxLength}
         placeholder={field.placeholder}
-        className="mt-2 w-full rounded-full border border-nooni-line bg-nooni-bg px-5 py-3 text-base md:px-4 md:py-2.5 md:text-[0.9rem] text-nooni-ink placeholder:text-nooni-ink-soft/50 focus:border-nooni-headline focus:outline-none"
+        className="mt-2 w-full rounded-full border border-nooni-line bg-nooni-bg px-5 py-3 text-base text-nooni-ink placeholder:text-nooni-ink-soft/50 focus:border-nooni-headline focus:outline-none"
       />
       {field.maxLength && (
         <p className="mt-1 text-right text-xs text-nooni-ink-soft/70">
@@ -348,7 +352,7 @@ function SelectField({ field, value, onChange }: SelectFieldProps) {
         aria-haspopup="listbox"
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
-        className={`relative mt-2 w-full rounded-full border bg-nooni-bg py-3 pl-5 pr-10 text-left text-base md:py-2.5 md:text-[0.9rem] focus:border-nooni-headline focus:outline-none ${
+        className={`relative mt-2 w-full rounded-full border bg-nooni-bg py-3 pl-5 pr-10 text-left text-base focus:border-nooni-headline focus:outline-none ${
           open ? "border-nooni-headline" : "border-nooni-line"
         } ${selected ? "text-nooni-ink" : "text-nooni-ink-soft"}`}
       >

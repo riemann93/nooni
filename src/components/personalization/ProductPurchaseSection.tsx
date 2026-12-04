@@ -70,6 +70,8 @@ interface ProductPurchaseSectionProps {
   /** Show the mobile buy bar. Off while the section is hidden, e.g. the
    *  homepage designer before it is opened. */
   stickyBar?: boolean;
+  /** Smaller form on desktop (the homepage designer only). */
+  compactForm?: boolean;
 }
 
 export default function ProductPurchaseSection({
@@ -81,6 +83,7 @@ export default function ProductPurchaseSection({
   addOnMinPrice,
   stickyLabel,
   stickyBar = true,
+  compactForm = false,
 }: ProductPurchaseSectionProps) {
   const { addLines, loading } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -287,7 +290,7 @@ export default function ProductPurchaseSection({
 
       {schema && (
         <div className="mt-5 border-t border-nooni-line-soft pt-5">
-          <PersonalizationForm schema={schema} onChange={handleFormChange} />
+          <PersonalizationForm schema={schema} onChange={handleFormChange} compact={compactForm} />
         </div>
       )}
 
