@@ -14,7 +14,12 @@ type OpenGraph = NonNullable<Metadata["openGraph"]>;
 
 export const SITE_URL = "https://nooni.dk";
 export const SITE_NAME = "Nooni";
-export const CONTACT_EMAIL = "hej@nooni.dk";
+/**
+ * Where Camilla actually reads mail. hej@nooni.dk has no mailbox yet
+ * (nooni.dk is DNS-only at Simply.com), so mail to it bounces. Switch
+ * back here once hej@nooni.dk is set up and forwards to Gmail.
+ */
+export const CONTACT_EMAIL = "hej.nooni@gmail.com";
 export const INSTAGRAM_URL = "https://www.instagram.com/hej.nooni/";
 
 export const SITE_DESCRIPTION =

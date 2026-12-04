@@ -31,11 +31,15 @@ import {
 interface PersonalizationFormProps {
   schema: PersonalizationSchema;
   onChange?: (values: Record<string, string>, isValid: boolean) => void;
+  /** Smaller swatches and inputs on desktop (the homepage designer).
+   *  Product pages keep the normal size. */
+  compact?: boolean;
 }
 
 export default function PersonalizationForm({
   schema,
   onChange,
+  compact = false,
 }: PersonalizationFormProps) {
   const [values, setValues] = useState<Record<string, string>>({});
 
@@ -58,7 +62,7 @@ export default function PersonalizationForm({
   }, [values, schema, onChange]);
 
   return (
-    <div className="space-y-6">
+    <div className={compact ? "pf-compact space-y-6 md:space-y-4" : "space-y-6"}>
       {schema.fields.map((field) => (
         <FieldRow
           key={field.key}
@@ -148,7 +152,12 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
       <FieldLabel htmlFor={field.key} required={field.required}>
         {field.label}
       </FieldLabel>
-      <div className="mt-3 flex flex-wrap gap-3 p-1" role="radiogroup" id={field.key}>
+      <div
+        className="mt-3 flex flex-wrap gap-3 p-1"
+        role="radiogroup"
+        id={field.key}
+        style={{ "--swatch-count": Math.max(options.length, 8) } as React.CSSProperties}
+      >
         {options.map((opt) => {
           const selected = value === opt.value;
           const soldOut = opt.soldOut === true;
@@ -168,7 +177,7 @@ function ColorField({ field, value, onChange }: ColorFieldProps) {
               onMouseLeave={() => setTooltip(null)}
               onFocus={(e) => showAtButton(opt, e.currentTarget)}
               onBlur={() => setTooltip(null)}
-              className={`relative h-6 w-6 overflow-hidden rounded-lg transition-transform ${
+              className={`relative h-11 w-11 overflow-hidden rounded-xl transition-transform md:h-8 md:w-8 md:rounded-lg ${
                 soldOut ? "cursor-not-allowed opacity-40" : "hover:scale-105"
               } ${
                 selected

@@ -1,7 +1,8 @@
 /**
  * Contact form server actions.
  *
- * Sends the form submission as an email to hej@nooni.dk via Resend.
+ * Sends the form submission as an email to CONTACT_EMAIL (see seo.ts)
+ * via Resend.
  * The form's client component imports `sendContactEmail` and passes
  * it to React's `useActionState`, which gives us pending state and
  * the latest result without writing a fetch handler.
@@ -22,9 +23,10 @@
 "use server";
 
 import { Resend } from "resend";
+import { CONTACT_EMAIL } from "@/lib/seo";
 
 /** Destination — where Camilla actually reads mail. */
-const CONTACT_TO = "hej@nooni.dk";
+const CONTACT_TO = process.env.CONTACT_TO ?? CONTACT_EMAIL;
 
 /** Sender. Must be a Resend-verified address once nooni.dk is set up. */
 const CONTACT_FROM = process.env.CONTACT_FROM ?? "Nooni Kontakt <onboarding@resend.dev>";
@@ -89,7 +91,10 @@ export async function sendContactEmail(
       ? `[nooni.dk] ${subject}`
       : `[nooni.dk] Ny besked fra ${name}`;
 
-    await resend.emails.send({
+    // The Resend SDK does not throw on API errors (unverified sender,
+    // wrong recipient, bad key) — it returns { error }. Without this
+    // check the form showed "Tak" while no mail was ever sent.
+    const { error } = await resend.emails.send({
       from: CONTACT_FROM,
       to: CONTACT_TO,
       replyTo: email,
@@ -103,11 +108,18 @@ export async function sendContactEmail(
         .filter(Boolean)
         .join("\n"),
     });
+    if (error) {
+      console.error("[contact] Resend rejected the email", error);
+      return {
+        status: "error",
+        message: `Beskeden kunne ikke sendes lige nu. Skriv direkte til ${CONTACT_EMAIL}.`,
+      };
+    }
   } catch (err) {
     console.error("[contact] Resend send failed", err);
     return {
       status: "error",
-      message: "Beskeden kunne ikke sendes lige nu. Prøv igen om lidt.",
+      message: `Beskeden kunne ikke sendes lige nu. Skriv direkte til ${CONTACT_EMAIL}.`,
     };
   }
 
