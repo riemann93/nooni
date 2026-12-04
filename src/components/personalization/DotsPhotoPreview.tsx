@@ -4,7 +4,7 @@
  * DotsPhotoPreview — a real photo of a Dots med navn on a zipper, with
  * the customer's colours and name painted onto the tag live.
  *
- * The photo (public/images/dots-anne-jakke.jpg, 2000 × 1333) is
+ * The photo (public/images/dots-anne-vandret.jpg, 2000 × 1333) is
  * Camilla's own wide shot of a strawberry-print jacket, the zipper
  * running across and a white Dots ("Anne" in pink) hanging from it,
  * tilted. It
@@ -34,7 +34,7 @@ import type { ColorOption } from "@/lib/shopify/personalization";
 import { resolveColor } from "@/components/personalization/ProductPreview";
 
 export const DOTS_PHOTO = {
-  src: "/images/dots-anne-jakke.jpg",
+  src: "/images/dots-anne-vandret.jpg",
   alt: "Dots med navn i hvid og lyserød på lynlåsen af en børnejakke",
   width: 2000,
   height: 1333,
