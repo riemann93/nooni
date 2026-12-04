@@ -4,9 +4,9 @@
  * DotsPhotoPreview — a real photo of a Dots med navn on a zipper, with
  * the customer's colours and name painted onto the tag live.
  *
- * The photo (public/images/dots-anne-vandret.jpg, 2000 × 1333) is
+ * The photo (public/images/dots-anne-jakke-ny.jpg, 2000 × 1333) is
  * Camilla's own wide shot of a strawberry-print jacket, the zipper
- * running across and a white Dots ("Anne" in pink) hanging from it,
+ * running down and a white Dots ("Anne" in pink) hanging from it,
  * tilted. It
  * fills whatever box it is given, like object-fit: cover, anchored on
  * the tag so the tag stays in view at any width. An SVG laid exactly
@@ -34,7 +34,7 @@ import type { ColorOption } from "@/lib/shopify/personalization";
 import { resolveColor } from "@/components/personalization/ProductPreview";
 
 export const DOTS_PHOTO = {
-  src: "/images/dots-anne-vandret.jpg",
+  src: "/images/dots-anne-jakke-ny.jpg",
   alt: "Dots med navn i hvid og lyserød på lynlåsen af en børnejakke",
   width: 2000,
   height: 1333,
@@ -42,15 +42,15 @@ export const DOTS_PHOTO = {
 
 /** The tag on the photo, in photo pixels. `angle` is in degrees,
  *  clockwise: the tag lies flat, so the name reads left to right. */
-const TAG_CX = 1101;
-const TAG_CY = 664;
+const TAG_CX = 1109;
+const TAG_CY = 679;
 const TAG = {
-  x: TAG_CX - 132,
-  y: TAG_CY - 50,
-  width: 264,
-  height: 100,
-  radius: 50,
-  angle: 0.6,
+  x: TAG_CX - 141,
+  y: TAG_CY - 48,
+  width: 282,
+  height: 96,
+  radius: 48,
+  angle: 0.8,
 } as const;
 /** How tall the turned tag stands on the photo (its on-screen extent). */
 const TAG_SPAN_Y =
