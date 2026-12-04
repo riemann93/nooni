@@ -134,3 +134,16 @@ span.italic.text-nooni-headline {
     scroll-behavior: auto !important;
   }
 }
+
+/* Instagram-style text box (see InstaNote.tsx). */
+.insta-note {
+  font-family: var(--font-sans);
+  font-weight: 400;
+}
+.insta-note__box {
+  display: inline;
+  padding: 0.18em 0.5em;
+  border-radius: 0.4em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}

@@ -23,8 +23,6 @@ export interface ProductPreviewProps {
   colors?: readonly ColorOption[];
   fullSize?: boolean;
   onSave?: () => void;
-  /** Just the product, no glass card behind it (e.g. on top of a photo). */
-  plain?: boolean;
 }
 
 export default function ProductPreview({
@@ -33,7 +31,6 @@ export default function ProductPreview({
   colors = NOONI_COLORS,
   fullSize = false,
   onSave,
-  plain = false,
 }: ProductPreviewProps) {
   const mainHex = resolveColor(colors, values.main_color, NEUTRAL_MAIN_HEX);
   const secondaryHex = resolveColor(colors, values.secondary_color, NEUTRAL_SECONDARY_HEX);
@@ -89,8 +86,6 @@ export default function ProductPreview({
       )}
     </svg>
   );
-
-  if (plain) return productSvg;
 
   if (fullSize) {
     return (

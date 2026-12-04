@@ -67,6 +67,9 @@ interface ProductPurchaseSectionProps {
   addOnMinPrice?: Money;
   /** Text on the left of the mobile buy bar. Defaults to the price. */
   stickyLabel?: string;
+  /** Show the mobile buy bar. Off while the section is hidden, e.g. the
+   *  homepage designer before it is opened. */
+  stickyBar?: boolean;
 }
 
 export default function ProductPurchaseSection({
@@ -77,6 +80,7 @@ export default function ProductPurchaseSection({
   addOnVariants,
   addOnMinPrice,
   stickyLabel,
+  stickyBar = true,
 }: ProductPurchaseSectionProps) {
   const { addLines, loading } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -358,7 +362,7 @@ export default function ProductPurchaseSection({
         )}
       </div>
 
-      {availableForSale && (
+      {availableForSale && stickyBar && (
         <div
           aria-hidden={!showBar}
           className={`fixed inset-x-0 bottom-0 z-[5] flex items-center gap-3 border-t border-nooni-line bg-nooni-bg/95 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-[0_-4px_14px_rgba(61,50,40,0.08)] backdrop-blur transition-transform duration-300 md:hidden ${
