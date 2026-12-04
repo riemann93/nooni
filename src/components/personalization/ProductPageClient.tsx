@@ -7,6 +7,8 @@ import ProductPurchaseSection from "@/components/personalization/ProductPurchase
 import ProductPreview, {
   PREVIEW_SUPPORTED_HANDLES,
   ProductShape,
+  DOTS_TEXT_X,
+  nameFontSizeFor,
   resolveColor,
   NEUTRAL_MAIN_HEX,
   NEUTRAL_SECONDARY_HEX,
@@ -254,9 +256,7 @@ function SnapshotDot({
   const showMotif = Boolean(motifKey && hasMotifRenderer(motifKey));
   const nameText = values.name?.trim() ?? "";
   const isPill = handle === "dots-med-navn-3stk" || handle === "loops-navn" || handle === "emblem";
-  const nameFontSize = nameText.length === 0 ? 0 : isPill
-    ? Math.min(26, Math.round(84 / (nameText.length * 0.58)))
-    : Math.min(34, Math.round(76 / (nameText.length * 0.58)));
+  const nameFontSize = nameFontSizeFor(handle, nameText);
   return (
     <svg viewBox="0 0 100 100" className="h-full w-full" aria-hidden>
       <defs>
@@ -272,7 +272,7 @@ function SnapshotDot({
       )}
       {nameText && (
         <text
-          x={handle === "dots-med-navn-3stk" ? "52" : "50"}
+          x={handle === "dots-med-navn-3stk" ? DOTS_TEXT_X : "50"}
           y={isPill ? (/[gjpqy]/i.test(nameText) ? "48" : "50") : "50"}
           textAnchor="middle"
           dominantBaseline="central"

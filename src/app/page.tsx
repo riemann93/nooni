@@ -1,7 +1,7 @@
 /**
  * Homepage — top-level composition.
  *
- *   <Hero />          big photo + name-Dots CTA
+ *   <HeroDots />      Camilla says hi + the Dots name designer
  *   <HowItWorks />    three-step "Sådan virker det" strip — pre-launch
  *                     trust signal in the slot where reviews will
  *                     eventually live
@@ -18,7 +18,7 @@
 
 import JuleBanner from "@/components/JuleBanner";
 import type { Metadata } from "next";
-import Hero from "@/components/Hero";
+import HeroDots from "@/components/HeroDots";
 import { pageMetadata, SITE_DESCRIPTION } from "@/lib/seo";
 import HowItWorks from "@/components/HowItWorks";
 import ProductsGrid from "@/components/ProductsGrid";
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <>
-      <Hero />
+      <HeroDots />
       <JuleBanner />
       <ProductsGrid />
       <Story />

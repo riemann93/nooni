@@ -38,11 +38,7 @@ export default function ProductPreview({
   const showMotif = Boolean(motifKey && hasMotifRenderer(motifKey));
   const nameText = values.name?.trim() ?? "";
   const isPill = handle === "dots-med-navn-3stk" || handle === "loops-navn" || handle === "emblem";
-  // Scale font to fill the shape: width budget / chars, capped by height budget.
-  // 0.58 ≈ average char-width ratio for Fredoka Bold.
-  const nameFontSize = nameText.length === 0 ? 0 : isPill
-    ? Math.min(26, Math.round(84 / (nameText.length * 0.58)))
-    : Math.min(34, Math.round(76 / (nameText.length * 0.58)));
+  const nameFontSize = nameFontSizeFor(handle, nameText);
 
   const productSvg = (
     <svg
@@ -71,7 +67,7 @@ export default function ProductPreview({
       )}
       {nameText && (
         <text
-          x={handle === "dots-med-navn-3stk" ? "52" : "50"}
+          x={handle === "dots-med-navn-3stk" ? DOTS_TEXT_X : "50"}
           y={isPill ? (/[gjpqy]/i.test(nameText) ? "48" : "50") : "50"}
           textAnchor="middle"
           dominantBaseline="central"
@@ -115,6 +111,18 @@ export default function ProductPreview({
   );
 }
 
+/** Where the name sits on a Dots: a little toward the flat end, as on the model. */
+export const DOTS_TEXT_X = "47.5";
+
+/** Font size that fills the shape: width budget / chars, capped by height.
+ *  0.58 ≈ average char-width ratio for Fredoka Bold. */
+export function nameFontSizeFor(handle: string, name: string): number {
+  if (name.length === 0) return 0;
+  if (handle === "dots-med-navn-3stk") return Math.min(21, Math.round(72 / (name.length * 0.58)));
+  if (handle === "loops-navn" || handle === "emblem") return Math.min(26, Math.round(84 / (name.length * 0.58)));
+  return Math.min(34, Math.round(76 / (name.length * 0.58)));
+}
+
 export function resolveColor(
   palette: readonly ColorOption[],
   value: string | undefined,
@@ -135,10 +143,12 @@ export function ProductShape({
   filter?: string;
 }) {
   if (handle === "dots-med-navn-3stk") {
-    // Pill: fully-rounded right end (r=17), lightly-rounded left corners (r=8)
+    // Camilla's model is 30 × 10 mm: a full half circle on the right
+    // (r=14) and a flat left end with rounded corners (r≈9.3, a third of
+    // the height).
     return (
       <path
-        d="M 18,33 L 77,33 A 17,17 0 0,1 94,50 A 17,17 0 0,1 77,67 L 18,67 A 8,8 0 0,1 10,59 L 10,41 A 8,8 0 0,1 18,33 Z"
+        d="M 17.3,36 L 78,36 A 14,14 0 0,1 92,50 A 14,14 0 0,1 78,64 L 17.3,64 A 9.3,9.3 0 0,1 8,54.7 L 8,45.3 A 9.3,9.3 0 0,1 17.3,36 Z"
         fill={fill}
         filter={filter}
       />
