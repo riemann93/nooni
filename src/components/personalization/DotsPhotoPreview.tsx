@@ -60,8 +60,8 @@ const TAG_SPAN_Y =
 const TAG_SPAN_X =
   Math.abs(TAG.width * Math.cos((TAG.angle * Math.PI) / 180)) +
   Math.abs(TAG.height * Math.sin((TAG.angle * Math.PI) / 180));
-/** The zoomed tag never takes more than this share of the box width. */
-const MAX_TAG_WIDTH = 0.82;
+/** Default cap on the zoomed tag's share of the box width. */
+const MAX_TAG_WIDTH = 0.8;
 
 /** What the photo shows before any choice: white tag, pink "Anne". */
 const PHOTO_MAIN_HEX = "#F7F6F2";
@@ -85,9 +85,9 @@ interface DotsPhotoPreviewProps {
   /** Where the tag sits at rest, as fractions of the box (the photo's
    *  edges may keep it from getting all the way there). */
   restFocus?: Focus;
-  /** Where the tag lands when zoomed, and how tall it stands, as
-   *  fractions of the box. */
-  zoomFocus?: Focus & { tagHeight: number };
+  /** Where the tag lands when zoomed, and how tall and wide it may get,
+   *  as fractions of the box. */
+  zoomFocus?: Focus & { tagHeight: number; tagWidth?: number };
   priority?: boolean;
   sizes?: string;
 }
@@ -183,7 +183,7 @@ export default function DotsPhotoPreview({
     const zoom = clamp(
       Math.min(
         (target.tagHeight * box.height) / (TAG_SPAN_Y * scale),
-        (MAX_TAG_WIDTH * box.width) / (TAG_SPAN_X * scale),
+        ((target.tagWidth ?? MAX_TAG_WIDTH) * box.width) / (TAG_SPAN_X * scale),
       ),
       1,
       MAX_ZOOM,

@@ -61,12 +61,15 @@ const UNFOLD_MS = 900;
 
 /** Where the tag sits and lands on phones (photo above the copy). */
 const MOBILE_REST = { x: 0.5, y: 0.5 };
-const MOBILE_ZOOM = { x: 0.5, y: 0.5, tagHeight: 0.8 };
+const MOBILE_ZOOM = { x: 0.5, y: 0.5, tagHeight: 0.8, tagWidth: 0.62 };
 /** On desktop the copy covers the photo's left half, so the tag rests
  *  in the right half and the zoomed tag lands there too. */
 const DESKTOP_REST_X = 0.74;
 const DESKTOP_ZOOM_X = 0.76;
 const DESKTOP_TAG_HEIGHT = 0.7;
+/** The photo shows to the right of the designer, so the tag may only
+ *  fill part of the box's width there. */
+const DESKTOP_TAG_WIDTH = 0.36;
 
 /** Tracks the md breakpoint, where the copy moves on top of the photo. */
 function useIsDesktop(): boolean {
@@ -152,7 +155,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
     const openFrame = Math.max(column.minHeight, designerHeight + column.padding);
     stageHeight = Math.max(restFrame, openFrame);
     restFocus = { x: DESKTOP_REST_X, y: restFrame / 2 / stageHeight };
-    zoomFocus = { x: DESKTOP_ZOOM_X, y: openFrame / 2 / stageHeight, tagHeight: (openFrame / stageHeight) * DESKTOP_TAG_HEIGHT };
+    zoomFocus = { x: DESKTOP_ZOOM_X, y: openFrame / 2 / stageHeight, tagHeight: (openFrame / stageHeight) * DESKTOP_TAG_HEIGHT, tagWidth: DESKTOP_TAG_WIDTH };
   }
 
   // Move focus into the designer once it shows, so keyboard and
