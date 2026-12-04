@@ -238,7 +238,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
             }}
           />          <div
             ref={columnRef}
-            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:!w-[50%] md:pr-4 lg:pr-0" : ""}`}>
+            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:!w-[50%] md:pr-8 lg:!pr-10" : ""}`}>
             {/* Sized to the panel on show; the height change animates, and
                 the frame (and photo) follow it smoothly. */}
             <div
@@ -325,13 +325,14 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   id={DESIGNER_ID}
                   ref={designerRef}
                   inert={!open}
+                  style={{ containerType: "inline-size" }}
                   className={`absolute inset-x-0 top-0 transition-opacity duration-700 ${
                     open ? "visible opacity-100 delay-200" : "invisible opacity-0"
                   }`}
                 >
                   <h2
                     className="whitespace-nowrap font-editorial leading-[1.1] tracking-tight text-nooni-ink"
-                    style={{ fontSize: "clamp(26px, 2.8vw, 40px)" }}
+                    style={{ fontSize: "min(10.2cqi, 64px)" }}
                   >
                     Design dine egne{" "}
                     <span className="italic text-nooni-headline">Dots</span>
