@@ -273,7 +273,7 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   className="mt-5 font-editorial leading-[1.05] tracking-tight text-nooni-ink"
                   style={{ fontSize: "var(--nooni-text-heading-lg)" }}
                 >
-                  Dots –{" "}
+                  Dots{" "}
                   <span className="italic text-nooni-headline">Navnemærker</span>
                 </h1>
 
@@ -281,12 +281,9 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                   className="mt-5 max-w-[460px] font-editorial leading-relaxed text-nooni-ink-soft"
                   style={{ fontSize: "var(--nooni-text-body-lg)" }}
                 >
-                  Jeg designede Dots for at hjælpe mine piger med selv at finde
-                  deres ting, også før de kunne læse et almindeligt navnemærke.
-                  Siden har jeg fundet mange andre gode grunde: De gør det lettere
-                  at få fat i og lyne små lynlåse på jakker og støvler, de kan
-                  markere lynlåsen på tasken, og de sidder fast på strikhuer og
-                  vanter, hvor klistermærker aldrig vil sidde.
+                  Jeg lavede Dots, så mine piger selv kunne finde deres ting, før
+                  de kunne læse. I dag sidder de på jakker, støvler, tasker, huer
+                  og vanter, og gør små lynlåse lette at lyne.
                 </p>
 
                 <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
