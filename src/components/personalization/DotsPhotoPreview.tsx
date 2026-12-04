@@ -42,15 +42,15 @@ export const DOTS_PHOTO = {
 
 /** The tag on the photo, in photo pixels. `angle` is in degrees,
  *  clockwise: the name runs from the top ("A") down to the bottom. */
-const TAG_CX = 788;
-const TAG_CY = 1000;
+const TAG_CX = 1046;
+const TAG_CY = 836;
 const TAG = {
-  x: TAG_CX - 140,
-  y: TAG_CY - 56,
-  width: 280,
-  height: 112,
-  radius: 56,
-  angle: 102.9,
+  x: TAG_CX - 132,
+  y: TAG_CY - 50,
+  width: 264,
+  height: 100,
+  radius: 50,
+  angle: 90.6,
 } as const;
 /** How tall the turned tag stands on the photo (its on-screen extent). */
 const TAG_SPAN_Y =
