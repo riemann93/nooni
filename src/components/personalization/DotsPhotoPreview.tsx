@@ -41,21 +41,27 @@ export const DOTS_PHOTO = {
 } as const;
 
 /** The tag on the photo, in photo pixels. `angle` is in degrees,
- *  clockwise: the name runs from the top ("A") down to the bottom. */
-const TAG_CX = 1046;
-const TAG_CY = 836;
+ *  clockwise: the tag lies flat, so the name reads left to right. */
+const TAG_CX = 1101;
+const TAG_CY = 664;
 const TAG = {
   x: TAG_CX - 132,
   y: TAG_CY - 50,
   width: 264,
   height: 100,
   radius: 50,
-  angle: 90.6,
+  angle: 0.6,
 } as const;
 /** How tall the turned tag stands on the photo (its on-screen extent). */
 const TAG_SPAN_Y =
   Math.abs(TAG.width * Math.sin((TAG.angle * Math.PI) / 180)) +
   Math.abs(TAG.height * Math.cos((TAG.angle * Math.PI) / 180));
+/** How wide the turned tag lies on the photo. */
+const TAG_SPAN_X =
+  Math.abs(TAG.width * Math.cos((TAG.angle * Math.PI) / 180)) +
+  Math.abs(TAG.height * Math.sin((TAG.angle * Math.PI) / 180));
+/** The zoomed tag never takes more than this share of the box width. */
+const MAX_TAG_WIDTH = 0.82;
 
 /** What the photo shows before any choice: white tag, pink "Anne". */
 const PHOTO_MAIN_HEX = "#F7F6F2";
@@ -174,7 +180,14 @@ export default function DotsPhotoPreview({
     layer = { position: "absolute", left, top, width: w, height: h };
 
     const target = zoomFocus;
-    const zoom = clamp((target.tagHeight * box.height) / (TAG_SPAN_Y * scale), 1, MAX_ZOOM);
+    const zoom = clamp(
+      Math.min(
+        (target.tagHeight * box.height) / (TAG_SPAN_Y * scale),
+        (MAX_TAG_WIDTH * box.width) / (TAG_SPAN_X * scale),
+      ),
+      1,
+      MAX_ZOOM,
+    );
     const tagX = left + TAG_CX * scale;
     const tagY = top + TAG_CY * scale;
     // Move the tag to its target, but never so far that the photo's edge
