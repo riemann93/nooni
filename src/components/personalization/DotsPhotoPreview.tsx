@@ -52,6 +52,26 @@ const TAG = {
   radius: 48,
   angle: 0.8,
 } as const;
+/** Dots are not round at both ends: the left end is flat with rounded
+ *  corners (Camilla's model: 30 × 10 mm, corner radius about 3.3 mm),
+ *  the right end is a full half circle. */
+const LEFT_RADIUS = TAG.height * 0.33;
+const TAG_PATH = (() => {
+  const { x, y, width: w, height: h, radius: r } = TAG;
+  const l = LEFT_RADIUS;
+  return [
+    `M ${x + l} ${y}`,
+    `H ${x + w - r}`,
+    `A ${r} ${r} 0 0 1 ${x + w - r} ${y + h}`,
+    `H ${x + l}`,
+    `A ${l} ${l} 0 0 1 ${x} ${y + h - l}`,
+    `V ${y + l}`,
+    `A ${l} ${l} 0 0 1 ${x + l} ${y}`,
+    "Z",
+  ].join(" ");
+})();
+/** On the model the name sits a little toward the flat end. */
+const TEXT_SHIFT = -TAG.width * 0.03;
 /** How tall the turned tag stands on the photo (its on-screen extent). */
 const TAG_SPAN_Y =
   Math.abs(TAG.width * Math.sin((TAG.angle * Math.PI) / 180)) +
@@ -248,7 +268,7 @@ export default function DotsPhotoPreview({
             >
               <defs>
                 <clipPath id="dots-photo-tag">
-                  <rect x={TAG.x} y={TAG.y} width={TAG.width} height={TAG.height} rx={TAG.radius} />
+                  <path d={TAG_PATH} />
                 </clipPath>
                 {/* Light from the top, like the photo. */}
                 <linearGradient id="dots-photo-light" x1="0" y1="0" x2="0.25" y2="1">
@@ -264,7 +284,7 @@ export default function DotsPhotoPreview({
               <g clipPath="url(#dots-photo-tag)">
                 <rect x={TAG.x} y={TAG.y} width={TAG.width} height={TAG.height} fill={mainHex} />
                 <text
-                  x={TAG_CX}
+                  x={TAG_CX + TEXT_SHIFT}
                   y={TAG_CY}
                   textAnchor="middle"
                   dominantBaseline="central"
@@ -287,12 +307,8 @@ export default function DotsPhotoPreview({
               </g>
 
               {/* Edge, so the tag reads as a solid object on the fabric. */}
-              <rect
-                x={TAG.x + 0.5}
-                y={TAG.y + 0.5}
-                width={TAG.width - 1}
-                height={TAG.height - 1}
-                rx={TAG.radius - 0.5}
+              <path
+                d={TAG_PATH}
                 fill="none"
                 stroke="#000"
                 strokeOpacity="0.18"
