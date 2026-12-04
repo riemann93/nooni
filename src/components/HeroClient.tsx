@@ -65,7 +65,7 @@ const MOBILE_ZOOM = { x: 0.5, y: 0.5, tagHeight: 0.8, tagWidth: 0.62 };
 /** On desktop the copy covers the photo's left half, so the tag rests
  *  in the right half and the zoomed tag lands there too. */
 const DESKTOP_REST_X = 0.74;
-const DESKTOP_ZOOM_X = 0.76;
+const DESKTOP_ZOOM_X = 0.74;
 const DESKTOP_TAG_HEIGHT = 0.7;
 /** The photo shows to the right of the designer, so the tag may only
  *  fill part of the box's width there. */
@@ -221,26 +221,22 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
           {/* Two layers cross-faded, since a gradient itself can't animate. */}
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 hidden md:block"
+            className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-1000 md:block ${open ? "opacity-0" : "opacity-100"}`}
             style={{
               background:
                 "linear-gradient(to right, rgba(247,239,229,0.96) 0%, rgba(247,239,229,0.88) 38%, rgba(247,239,229,0) 62%)",
             }}
           />
+          {/* While designing: a solid cream panel with a straight edge. */}
           <div
             aria-hidden
-            className={`pointer-events-none absolute inset-0 hidden transition-opacity duration-1000 ease-in-out md:block ${
+            className={`pointer-events-none absolute inset-y-0 left-0 hidden bg-nooni-bg-warm transition-opacity duration-1000 ease-in-out md:block md:w-[50%] lg:w-[46%] ${
               open ? "opacity-100" : "opacity-0"
             }`}
-            style={{
-              background:
-                "linear-gradient(to right, rgba(247,239,229,0.98) 0%, rgba(247,239,229,0.95) 44%, rgba(247,239,229,0) 58%)",
-            }}
           />
-
           <div
             ref={columnRef}
-            className="relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14">
+            className={`relative flex px-5 pb-7 pt-2 md:min-h-[clamp(460px,46vw,620px)] md:w-[50%] md:items-center md:px-10 md:py-10 lg:w-[46%] lg:px-14 ${open ? "md:pr-8 lg:pr-10" : ""}`}>
             {/* Sized to the panel on show; the height change animates, and
                 the frame (and photo) follow it smoothly. */}
             <div
@@ -333,14 +329,14 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                 >
                   <h2
                     className="font-editorial leading-[1.1] tracking-tight text-nooni-ink"
-                    style={{ fontSize: "var(--nooni-text-heading-sm)" }}
+                    style={{ fontSize: "clamp(28px, 3vw, 44px)" }}
                   >
                     Design dine egne{" "}
                     <span className="italic text-nooni-headline">Dots</span>
                   </h2>
-                  <p className="mt-2 font-editorial text-[1.4rem] font-medium text-nooni-ink">
+                  <p className="mt-2 font-editorial text-[1.4rem] font-medium text-nooni-ink md:text-[1.75rem]">
                     {designer.priceLabel}
-                    <span className="ml-2 text-sm font-normal text-nooni-ink-soft">for 3 stk.</span>
+                    <span className="ml-2 text-sm font-normal md:text-base text-nooni-ink-soft">for 3 stk.</span>
                   </p>
 
                   {designer.availableForSale ? (

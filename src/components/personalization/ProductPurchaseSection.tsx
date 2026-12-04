@@ -343,7 +343,7 @@ export default function ProductPurchaseSection({
         </div>
       )}
 
-      <div className={compactForm ? "mt-5 flex flex-wrap items-center gap-3 md:mt-4" : "mt-5"} ref={buttonRef}>
+      <div className={compactForm ? "pf-actions mt-5 flex flex-wrap items-center gap-3 md:mt-5" : "mt-5"} ref={buttonRef}>
         {availableForSale ? (
           <button
             type="button"

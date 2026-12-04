@@ -156,15 +156,15 @@ span.italic.text-nooni-headline {
     gap: 0.5rem;
   }
   .pf-compact [role="radiogroup"] > button {
-    width: 1.25rem;
-    height: 1.25rem;
+    width: 1.5rem;
+    height: 1.5rem;
     border-radius: 0.375rem;
   }
   .pf-compact input[type="text"],
   .pf-compact button[aria-haspopup] {
-    padding-top: 0.625rem;
-    padding-bottom: 0.625rem;
-    font-size: 0.9rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    font-size: 1rem;
   }
   .pf-compact input[type="text"] {
     padding-left: 1rem;
@@ -173,4 +173,12 @@ span.italic.text-nooni-headline {
 }
 @media (min-width: 768px) {
   .pf-compact input[type="text"] + p { margin-top: 0.125rem; }
+}
+@media (min-width: 768px) {
+  .pf-compact label { font-size: 0.8rem; }
+  .pf-actions > button,
+  .pf-actions > a {
+    padding: 0.9rem 2.25rem;
+    font-size: 1rem;
+  }
 }
