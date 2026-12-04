@@ -19,6 +19,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useCart } from "@/contexts/CartContext";
+import type { ReactNode } from "react";
 import PersonalizationForm from "@/components/personalization/PersonalizationForm";
 import {
   toLineItemAttributes,
@@ -72,6 +73,8 @@ interface ProductPurchaseSectionProps {
   stickyBar?: boolean;
   /** Smaller form on desktop (the homepage designer only). */
   compactForm?: boolean;
+  /** Extra button next to "Læg i kurv" (the homepage designer's "Mere"). */
+  secondaryAction?: ReactNode;
 }
 
 export default function ProductPurchaseSection({
@@ -84,6 +87,7 @@ export default function ProductPurchaseSection({
   stickyLabel,
   stickyBar = true,
   compactForm = false,
+  secondaryAction,
 }: ProductPurchaseSectionProps) {
   const { addLines, loading } = useCart();
   const [justAdded, setJustAdded] = useState(false);
@@ -289,7 +293,7 @@ export default function ProductPurchaseSection({
       )}
 
       {schema && (
-        <div className="mt-5 border-t border-nooni-line-soft pt-5">
+        <div className={compactForm ? "mt-4 border-t border-nooni-line-soft pt-4 md:mt-3 md:pt-3" : "mt-5 border-t border-nooni-line-soft pt-5"}>
           <PersonalizationForm schema={schema} onChange={handleFormChange} compact={compactForm} />
         </div>
       )}
@@ -339,7 +343,7 @@ export default function ProductPurchaseSection({
         </div>
       )}
 
-      <div className="mt-5" ref={buttonRef}>
+      <div className={compactForm ? "mt-5 flex flex-wrap items-center gap-3 md:mt-4" : "mt-5"} ref={buttonRef}>
         {availableForSale ? (
           <button
             type="button"
@@ -358,7 +362,8 @@ export default function ProductPurchaseSection({
             Udsolgt
           </button>
         )}
-        {schema && !isValid && (
+        {secondaryAction}
+        {schema && !isValid && !compactForm && (
           <p className="mt-3 text-xs text-nooni-ink-soft/70">
             Udfyld dine valg for at lægge i kurv.
           </p>

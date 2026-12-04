@@ -206,6 +206,17 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
             )}
           </div>
 
+          {open && (
+            <button
+              type="button"
+              onClick={closeDesigner}
+              aria-label="Luk designeren"
+              className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/85 text-2xl leading-none text-nooni-ink shadow-sm backdrop-blur transition-colors hover:bg-white hover:text-nooni-headline md:right-6 md:top-6"
+            >
+              <span aria-hidden>×</span>
+            </button>
+          )}
+
           {/* Cream wash behind the copy, deeper while designing. */}
           {/* Two layers cross-faded, since a gradient itself can't animate. */}
           <div
@@ -320,27 +331,14 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                     open ? "visible opacity-100 delay-200" : "invisible opacity-0"
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-4">
-                    <InstaNote variant="blush" className="text-[clamp(14px,1.2vw,16px)]">
-                      Design dine Dots
-                    </InstaNote>
-                    <button
-                      type="button"
-                      onClick={closeDesigner}
-                      className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm text-nooni-ink-soft transition-colors hover:text-nooni-headline"
-                    >
-                      Luk
-                      <span aria-hidden>×</span>
-                    </button>
-                  </div>
                   <h2
-                    className="mt-3 font-editorial leading-[1.1] tracking-tight text-nooni-ink"
+                    className="font-editorial leading-[1.1] tracking-tight text-nooni-ink"
                     style={{ fontSize: "var(--nooni-text-heading-sm)" }}
                   >
-                    Skriv navnet, og vælg{" "}
-                    <span className="italic text-nooni-headline">farverne</span>
+                    Design dine egne{" "}
+                    <span className="italic text-nooni-headline">Dots</span>
                   </h2>
-                  <p className="mt-3 font-editorial text-[1.4rem] font-medium text-nooni-ink">
+                  <p className="mt-2 font-editorial text-[1.4rem] font-medium text-nooni-ink">
                     {designer.priceLabel}
                     <span className="ml-2 text-sm font-normal text-nooni-ink-soft">for 3 stk.</span>
                   </p>
@@ -354,6 +352,14 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                       stickyBar={open}
                       stickyLabel={designer.priceLabel}
                       compactForm
+                      secondaryAction={
+                        <Link
+                          href={productHref}
+                          className="inline-flex items-center justify-center rounded-full border border-nooni-headline px-7 py-3 text-sm text-nooni-headline transition-colors hover:bg-nooni-headline hover:text-white"
+                        >
+                          Mere
+                        </Link>
+                      }
                     />
                   ) : (
                     <p className="mt-5 text-sm text-nooni-ink-soft">
@@ -361,14 +367,6 @@ export default function HeroClient({ designer }: { designer: HeroDesignerData | 
                     </p>
                   )}
 
-                  <Link
-                    href={productHref}
-                    className="mt-6 inline-flex items-center gap-1 text-nooni-sub transition-colors hover:text-nooni-headline"
-                    style={{ fontSize: "var(--nooni-text-ui)" }}
-                  >
-                    Se billeder og flere detaljer
-                    <span aria-hidden>›</span>
-                  </Link>
                 </div>
               )}
             </div>

@@ -171,3 +171,6 @@ span.italic.text-nooni-headline {
     padding-right: 1rem;
   }
 }
+@media (min-width: 768px) {
+  .pf-compact input[type="text"] + p { margin-top: 0.125rem; }
+}

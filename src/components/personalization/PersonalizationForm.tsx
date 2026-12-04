@@ -62,7 +62,7 @@ export default function PersonalizationForm({
   }, [values, schema, onChange]);
 
   return (
-    <div className={compact ? "pf-compact space-y-6 md:space-y-5" : "space-y-6"}>
+    <div className={compact ? "pf-compact space-y-6 md:space-y-4" : "space-y-6"}>
       {schema.fields.map((field) => (
         <FieldRow
           key={field.key}
