@@ -64,7 +64,7 @@ const MOBILE_REST = { x: 0.5, y: 0.5 };
 const MOBILE_ZOOM = { x: 0.5, y: 0.5, tagHeight: 0.8, tagWidth: 0.62 };
 /** On desktop the copy covers the photo's left half, so the tag rests
  *  in the right half and the zoomed tag lands there too. */
-const DESKTOP_REST_X = 0.74;
+const DESKTOP_REST_X = 0.71;
 const DESKTOP_ZOOM_X = 0.76;
 const DESKTOP_TAG_HEIGHT = 0.7;
 /** The photo shows to the right of the designer, so the tag may only

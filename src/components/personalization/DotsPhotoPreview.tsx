@@ -4,7 +4,7 @@
  * DotsPhotoPreview — a real photo of a Dots med navn on a zipper, with
  * the customer's colours and name painted onto the tag live.
  *
- * The photo (public/images/dots-anne-jakke-ny.jpg, 2000 × 1333) is
+ * The photo (public/images/dots-anne-jakke-ud.jpg, 2000 × 1333) is
  * Camilla's own wide shot of a strawberry-print jacket, the zipper
  * running down and a white Dots ("Anne" in pink) hanging from it,
  * tilted. It
@@ -34,7 +34,7 @@ import type { ColorOption } from "@/lib/shopify/personalization";
 import { resolveColor } from "@/components/personalization/ProductPreview";
 
 export const DOTS_PHOTO = {
-  src: "/images/dots-anne-jakke-ny.jpg",
+  src: "/images/dots-anne-jakke-ud.jpg",
   alt: "Dots med navn i hvid og lyserød på lynlåsen af en børnejakke",
   width: 2000,
   height: 1333,
@@ -42,14 +42,14 @@ export const DOTS_PHOTO = {
 
 /** The tag on the photo, in photo pixels. `angle` is in degrees,
  *  clockwise: the tag lies flat, so the name reads left to right. */
-const TAG_CX = 1109;
-const TAG_CY = 679;
+const TAG_CX = 1308;
+const TAG_CY = 667;
 const TAG = {
-  x: TAG_CX - 141,
-  y: TAG_CY - 48,
-  width: 282,
-  height: 96,
-  radius: 48,
+  x: TAG_CX - 120,
+  y: TAG_CY - 40,
+  width: 240,
+  height: 80,
+  radius: 40,
   angle: 0.8,
 } as const;
 /** Dots are not round at both ends: the left end is flat with rounded
