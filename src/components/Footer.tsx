@@ -26,6 +26,7 @@
 
 import Link from "next/link";
 import Logo from "./Logo";
+import { CONTACT_EMAIL } from "@/lib/seo";
 
 const SITE_LINKS = [
   { href: "/produkter", label: "Produkter" },
@@ -74,11 +75,11 @@ export default function Footer() {
             </Link>
 
             <a
-              href="mailto:hej@nooni.dk"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="flex items-center gap-2 text-nooni-ink-soft transition-colors hover:text-nooni-headline"
             >
               <MailIcon />
-              <span className="font-sans text-[14px]">hej@nooni.dk</span>
+              <span className="font-sans text-[14px]">{CONTACT_EMAIL}</span>
             </a>
 
             <a
